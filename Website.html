@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N-Group Tech Service and Training Center</title>
+    <style>
+        /* --- Google Font --- */
+        @import url('https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap');
+
+        /* --- CSS Variables --- */
+        :root {
+            --primary-color: #0d6efd; /* Bootstrap Blue */
+            --secondary-color: #6c757d; /* Gray */
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --background-color: #ffffff;
+            --text-color: #343a40;
+            --header-bg: #343a40;
+            --footer-bg: #f1f1f1;
+            --link-color: #0d6efd;
+            --hover-color: #0a58ca;
+            --section-padding: 4rem 1.5rem;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Basic Reset & Defaults --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Padauk', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 1.5rem;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; color: var(--primary-color); }
+        h3 { font-size: 1.5rem; }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--hover-color);
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        section {
+            padding: var(--section-padding);
+        }
+
+        section:nth-child(even) {
+             background-color: var(--light-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 0.8rem 1.8rem;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--hover-color);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* --- Header / Navigation --- */
+        #main-header {
+            background-color: var(--header-bg);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #main-header .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+         #main-header .logo a {
+             color: #fff;
+             text-decoration: none;
+         }
+
+        #main-nav ul {
+            display: flex;
+        }
+
+        #main-nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        #main-nav ul li a {
+            color: #fff;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        #main-nav ul li a:hover {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1500x700?text=Tech+Training+Background') no-repeat center center/cover;
+            color: #fff;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+
+        /* --- About Section --- */
+        #about h2 { text-align: center; margin-bottom: 2rem;}
+
+        /* --- Services Section --- */
+        #services { background-color: var(--light-color); }
+        #services h2 { text-align: center; margin-bottom: 2rem;}
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-item {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+        .service-item h3 { color: var(--primary-color); }
+
+        /* --- Courses Section --- */
+        #courses h2 { text-align: center; margin-bottom: 2rem;}
+        .course-highlight {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            border-left: 5px solid var(--primary-color);
+        }
+        .course-highlight h3 { color: var(--primary-color); font-size: 1.8rem; }
+        .course-details ul { padding-left: 20px; list-style: disc; }
+        .english-detail { color: #555; font-style: italic; font-size: 0.9em; margin-left: 10px;}
+
+        /* --- Contact Section --- */
+        #contact h2 { text-align: center; margin-bottom: 2rem;}
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        #contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        #contact-form input[type="text"],
+        #contact-form input[type="email"],
+        #contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        #contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .contact-info p { margin-bottom: 0.5rem; }
+
+        /* --- Footer --- */
+        #main-footer {
+            background-color: var(--footer-bg);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            color: var(--secondary-color);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.3rem; }
+
+            #main-header .container { flex-direction: column; }
+            #main-header .logo { margin-bottom: 0.5rem; }
+            #main-nav ul { justify-content: center; }
+            #main-nav ul li { margin: 0 0.8rem; }
+
+            #hero { min-height: 50vh; }
+            #hero h1 { font-size: 2.5rem; }
+            #hero p { font-size: 1.1rem; }
+
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-info { margin-bottom: 2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container">
+            <div class="logo"><a href="#hero">N-Group Tech</a></div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#hero">ပင်မ (Home)</a></li>
+                    <li><a href="#about">ကျွန်ုပ်တို့အကြောင်း (About)</a></li>
+                    <li><a href="#services">ဝန်ဆောင်မှုများ (Services)</a></li>
+                    <li><a href="#courses">သင်တန်းများ (Courses)</a></li>
+                    <li><a href="#contact">ဆက်သွယ်ရန် (Contact)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>N-Group Tech Service & Training Center</h1>
+            <p>သင်၏ နည်းပညာဆိုင်ရာ လိုအပ်ချက်များအတွက် ဝန်ဆောင်မှုနှင့် အရည်အသွေးမြင့် သင်တန်းများ။ <br> (Your one-stop solution for tech services and quality training.)</p>
+            <a href="#courses" class="btn">သင်တန်းများ ကြည့်ရှုရန် (View Courses)</a>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>ကျွန်ုပ်တို့အကြောင်း (About Us)</h2>
+                <p>N-Group Tech သည် ကွန်ပျူတာနှင့် နည်းပညာဆိုင်ရာ ဝန်ဆောင်မှုမျိုးစုံကို ပေးအပ်လျက်ရှိပြီး၊ လက်တွေ့အသုံးချနိုင်သော အရည်အသွေးမြင့် နည်းပညာသင်တန်းများကိုလည်း ဖွင့်လှစ်သင်ကြားပေးနေပါသည်။ ကျွန်ုပ်တို့၏ ရည်မှန်းချက်မှာ လူတိုင်း နည်းပညာကို လွယ်ကူစွာ အသုံးပြုတတ်စေရန်နှင့် IT နယ်ပယ်တွင် အသက်မွေးဝမ်းကြောင်းပြုနိုင်ရန် ကူညီสนับสนุนရန် ဖြစ်သည်။</p>
+                <p class="english">N-Group Tech provides a variety of computer and technology-related services, along with high-quality, practical tech training courses. Our goal is to empower everyone to use technology easily and to help individuals build careers in the IT field.</p>
+                <p>ကျွန်ုပ်တို့၏ အတွေ့အကြုံရှိ ဆရာများနှင့် ကျွမ်းကျင်ဝန်ထမ်းများက သင့်အား အကောင်းဆုံး ဝန်ဆောင်မှုပေးရန် အသင့်ရှိပါသည်။</p>
+                <p class="english">Our experienced instructors and skilled staff are ready to provide you with the best service.</p>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                 <h2>ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုများ (Our Services)</h2>
+                 <div class="service-list">
+                     <div class="service-item">
+                         <h3>ကွန်ပျူတာ ပြုပြင်ထိန်းသိမ်းခြင်း</h3>
+                         <h3>(Computer Repair & Maintenance)</h3>
+                         <p>Hardware နှင့် Software ပြဿနာများအားလုံးအတွက် ပြုပြင်ခြင်း၊ အဆင့်မြှင့်တင်ခြင်း။ <span class="english-detail">(Repairing and upgrading for all hardware and software issues.)</span></p>
+                     </div>
+                     <div class="service-item">
+                         <h3>ကွန်ရက်ချိတ်ဆက် တပ်ဆင်ခြင်း</h3>
+                          <h3>(Network Setup & Configuration)</h3>
+                         <p>အိမ်သုံး/ရုံးသုံး ကွန်ရက်များ တပ်ဆင်ခြင်း၊ Wi-Fi ပြဿနာများ ဖြေရှင်းခြင်း။ <span class="english-detail">(Setting up home/office networks, troubleshooting Wi-Fi problems.)</span></p>
+                     </div>
+                      <div class="service-item">
+                         <h3>Data Recovery & Backup</h3>
+                          <h3>(Data Recovery & Backup Solutions)</h3>
+                         <p>ပျက်စီး/ပျောက်ဆုံးသွားသော data များ ပြန်လည်ရယူခြင်း၊ Backup စနစ်များ ပြုလုပ်ပေးခြင်း။ <span class="english-detail">(Recovering lost/damaged data, implementing backup systems.)</span></p>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <section id="courses">
+            <div class="container">
+                <h2>ဖွင့်လှစ်ထားသော သင်တန်းများ (Training Courses)</h2>
+                <div class="course-highlight">
+                    <h3>ရက် ၃၀ ကွန်ပျူတာ အခြေခံမှ စတင်သူ သင်တန်း</h3>
+                    <h3>(30 Days Foundational Computer Course for Beginners)</h3>
+                    <p>ကွန်ပျူတာကို အခြေခံမှစ၍ စနစ်တကျ လေ့လာလိုသူများ၊ ရုံးလုပ်ငန်းခွင် ဝင်ရောက်လိုသူများ၊ A+ နှင့် Network အခြေခံများကို နားလည်လိုသူများအတွက် အထူးသင့်တော်သော သင်တန်းဖြစ်သည်။</p>
+                    <p class="english">This course is ideal for those who want to learn computers systematically from the basics, those aiming for office jobs, and those wanting to understand A+ and Network fundamentals.</p>
+                    
+                    <h4>သင်တန်းတွင် ပါဝင်မည့် အဓိက အကြောင်းအရာများ (Course Highlights):</h4>
+                    <div class="course-details">
+                        <ul>
+                            <li><strong>Week 1:</strong> ကွန်ပျူတာ အခြေခံ၊ OS အသုံးပြုပုံ၊ အင်တာနက်နှင့် Email၊ Microsoft Office (Word, Excel, PowerPoint) အခြေခံများ။ <br><span class="english-detail">(Computer Fundamentals, OS Basics, Internet & Email, Microsoft Office Basics.)</span></li>
+                            <li><strong>Week 2:</strong> ကွန်ပျူတာ Hardware အစိတ်အပိုင်းများ (CPU, RAM, Storage, Motherboard, PSU, Cooling)၊ Peripheral Devices (Input/Output)၊ ကွန်ပျူတာ တပ်ဆင်ခြင်း သီအိုရီ။ <br><span class="english-detail">(Hardware Components, Storage, PSU, Cooling, Peripherals, PC Assembly Theory.)</span></li>
+                            <li><strong>Week 3:</strong> OS Install လုပ်ခြင်း၊ Driver နှင့် Software စီမံခန့်ခွဲမှု၊ ကွန်ပျူတာ လုံခြုံရေး၊ PC Maintenance၊ Hardware နှင့် Software ပြဿနာ ဖြေရှင်းနည်းများ။ <br><span class="english-detail">(OS Installation, Driver/Software Management, Computer Security, PC Maintenance, Hardware & Software Troubleshooting.)</span></li>
+                            <li><strong>Week 4:</strong> Networking အခြေခံ၊ Network Devices (Router, Switch, Modem, AP)၊ IP Addressing၊ Network Cables၊ Wi-Fi၊ Network ပြဿနာ ဖြေရှင်းနည်းများ၊ လက်တွေ့နှင့် သီအိုရီ စာမေးပွဲ။ <br><span class="english-detail">(Networking Fundamentals, Network Devices, IP Addressing, Cables, Wi-Fi, Network Troubleshooting, Practical & Theory Exams.)</span></li>
+                        </ul>
+                    </div>
+                    <br>
+                    <a href="#contact" class="btn">သင်တန်း စုံစမ်းရန် (Inquire Now)</a>
+                </div>
+                </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>ဆက်သွယ်ရန် (Contact Us)</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>ကျွန်ုပ်တို့၏ လိပ်စာ (Our Address)</h3>
+                        <p>[သင်၏ လိပ်စာ အပြည့်အစုံ ထည့်ရန်]</p>
+                        <p>[Your Full Address Here]</p>
+                        <br>
+                        <h3>ဖုန်းနံပါတ် (Phone)</h3>
+                        <p>[သင်၏ ဖုန်းနံပါတ် ထည့်ရန်]</p>
+                        <p>[Your Phone Number Here]</p>
+                        <br>
+                        <h3>Email</h3>
+                        <p>[သင်၏ Email လိပ်စာ ထည့်ရန်]</p>
+                        <p>[Your Email Address Here]</p>
+                        <br>
+                        <h3>ဖွင့်ချိန် (Opening Hours)</h3>
+                        <p>တနင်္လာ မှ စနေ - မနက် ၉ နာရီ မှ ညနေ ၅ နာရီ</p>
+                        <p>Monday to Saturday - 9:00 AM to 5:00 PM</p>
+                    </div>
+                    <form id="contact-form">
+                        <h3>ဆက်သွယ်ရန် ဖောင် (Contact Form)</h3>
+                        <div>
+                            <label for="name">အမည် (Name):</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div>
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div>
+                            <label for="subject">အကြောင်းအရာ (Subject):</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div>
+                            <label for="message">စာသား (Message):</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">စာ ပေးပို့ရန် (Send Message)</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>Copyright &copy; 2025, N-Group Tech Service and Training Center</p>
+    </footer>
+
+    <script>
+        // --- Smooth Scrolling for Navigation Links ---
+        document.querySelectorAll('#main-nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Calculate position considering the sticky header height
+                    const headerOffset = document.getElementById('main-header').offsetHeight;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+        // --- Basic Contact Form Handler (Just prevents default and logs) ---
+        // In a real website, you would send this data to a server.
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Prevent actual form submission
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                console.log('Form Submitted:');
+                console.log('Name:', name);
+                console.log('Email:', email);
+                console.log('Subject:', subject);
+                console.log('Message:', message);
+                
+                alert('သင့်စာကို လက်ခံရရှိပါသည်။ မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။\n(Your message has been received. We will contact you soon.)');
+                contactForm.reset(); // Clear the form
+            });
+        }
+    </script>
+
+</body>
+</html>
